@@ -23,14 +23,14 @@ import {
   suggestionsPluginKey,
 } from "@/lib/editor/suggestions";
 
-type EditorProps = {
+interface EditorProps {
   content: string;
   onSaveContent: (updatedContent: string, debounce: boolean) => void;
   status: "streaming" | "idle";
   isCurrentVersion: boolean;
   currentVersionIndex: number;
   suggestions: Suggestion[];
-};
+}
 
 function PureEditor({
   content,

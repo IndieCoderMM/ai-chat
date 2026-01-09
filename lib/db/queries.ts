@@ -15,6 +15,7 @@ import {
 import type { ArtifactKind } from "@/components/artifact";
 import type { VisibilityType } from "@/components/visibility-selector";
 import { ChatSDKError } from "../errors";
+import { db } from "./client";
 import {
   type Chat,
   chat,
@@ -28,7 +29,6 @@ import {
   user,
   vote,
 } from "./schema";
-import { db } from "./client";
 
 export async function getUser(email: string): Promise<User[]> {
   try {

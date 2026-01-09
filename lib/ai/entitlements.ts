@@ -1,6 +1,6 @@
-type Entitlements = {
+interface Entitlements {
   maxMessagesPerDay: number;
-};
+}
 
 type User = "regular";
 

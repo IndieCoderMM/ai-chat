@@ -1,8 +1,8 @@
 "use client";
 
+import type { User } from "better-auth";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { User } from "better-auth";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";

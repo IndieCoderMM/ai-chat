@@ -1,5 +1,5 @@
-import { InferSelectModel, relations } from "drizzle-orm";
-import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
+import { type InferSelectModel, relations } from "drizzle-orm";
+import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { chat, document, suggestion } from "./chat-schema";
 
 export const user = pgTable("user", {
@@ -34,10 +34,9 @@ export const session = pgTable(
       .references(() => user.id, { onDelete: "cascade" }),
   },
   (table) => ({
-    "session_userId_idx": index().on(table.userId)
-  }),
+    session_userId_idx: index().on(table.userId),
+  })
 );
-
 
 export const account = pgTable(
   "account",
@@ -61,9 +60,8 @@ export const account = pgTable(
       .notNull(),
   },
   (table) => ({
-    "account_userId_idx":
-      index().on(table.userId)
-  }),
+    account_userId_idx: index().on(table.userId),
+  })
 );
 
 export const verification = pgTable(
@@ -80,10 +78,9 @@ export const verification = pgTable(
       .notNull(),
   },
   (table) => ({
-    "verification_identifier_idx": index().on(table.identifier)
-  }),
+    verification_identifier_idx: index().on(table.identifier),
+  })
 );
-
 
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),

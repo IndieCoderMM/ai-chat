@@ -13,12 +13,12 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <AuthUIProvider
       authClient={authClient}
+      Link={Link as any}
       navigate={router.push}
-      replace={router.replace}
       onSessionChange={() => {
         router.refresh();
       }}
-      Link={Link as any}
+      replace={router.replace}
     >
       {children}
     </AuthUIProvider>

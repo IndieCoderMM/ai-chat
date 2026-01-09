@@ -1,9 +1,9 @@
 "use client";
 
+import type { User } from "better-auth";
 import { isToday, isYesterday, subMonths, subWeeks } from "date-fns";
 import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
-import type { User } from "better-auth";
 import { useState } from "react";
 import { toast } from "sonner";
 import useSWRInfinite from "swr/infinite";
@@ -28,18 +28,18 @@ import { fetcher } from "@/lib/utils";
 import { LoaderIcon } from "./icons";
 import { ChatItem } from "./sidebar-history-item";
 
-type GroupedChats = {
+interface GroupedChats {
   today: Chat[];
   yesterday: Chat[];
   lastWeek: Chat[];
   lastMonth: Chat[];
   older: Chat[];
-};
+}
 
-export type ChatHistory = {
+export interface ChatHistory {
   chats: Chat[];
   hasMore: boolean;
-};
+}
 
 const PAGE_SIZE = 20;
 

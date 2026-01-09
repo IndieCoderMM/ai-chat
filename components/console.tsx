@@ -12,21 +12,21 @@ import { Loader } from "./elements/loader";
 import { CrossSmallIcon, TerminalWindowIcon } from "./icons";
 import { Button } from "./ui/button";
 
-export type ConsoleOutputContent = {
+export interface ConsoleOutputContent {
   type: "text" | "image";
   value: string;
-};
+}
 
-export type ConsoleOutput = {
+export interface ConsoleOutput {
   id: string;
   status: "in_progress" | "loading_packages" | "completed" | "failed";
   contents: ConsoleOutputContent[];
-};
+}
 
-type ConsoleProps = {
+interface ConsoleProps {
   consoleOutputs: ConsoleOutput[];
   setConsoleOutputs: Dispatch<SetStateAction<ConsoleOutput[]>>;
-};
+}
 
 export function Console({ consoleOutputs, setConsoleOutputs }: ConsoleProps) {
   const [height, setHeight] = useState<number>(300);
@@ -165,7 +165,6 @@ export function Console({ consoleOutputs, setConsoleOutputs }: ConsoleProps) {
                   {consoleOutput.contents.map((content, contentIndex) =>
                     content.type === "image" ? (
                       <picture key={`${consoleOutput.id}-${contentIndex}`}>
-                        {/** biome-ignore lint/nursery/useImageSize: "Generated image without explicit size" */}
                         <img
                           alt="output"
                           className="w-full max-w-(--breakpoint-toast-mobile) rounded-md"

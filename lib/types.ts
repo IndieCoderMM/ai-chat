@@ -7,7 +7,10 @@ import type { requestSuggestions } from "./ai/tools/request-suggestions";
 import type { updateDocument } from "./ai/tools/update-document";
 import type { Suggestion } from "./db/schema";
 
-export type DataPart = { type: "append-message"; message: string };
+export interface DataPart {
+  type: "append-message";
+  message: string;
+}
 
 export const messageMetadataSchema = z.object({
   createdAt: z.string(),
@@ -22,14 +25,14 @@ type requestSuggestionsTool = InferUITool<
   ReturnType<typeof requestSuggestions>
 >;
 
-export type ChatTools = {
+export interface ChatTools {
   getWeather: weatherTool;
   createDocument: createDocumentTool;
   updateDocument: updateDocumentTool;
   requestSuggestions: requestSuggestionsTool;
-};
+}
 
-export type CustomUIDataTypes = {
+export interface CustomUIDataTypes {
   textDelta: string;
   imageDelta: string;
   sheetDelta: string;
@@ -42,7 +45,7 @@ export type CustomUIDataTypes = {
   clear: null;
   finish: null;
   "chat-title": string;
-};
+}
 
 export type ChatMessage = UIMessage<
   MessageMetadata,
@@ -50,8 +53,8 @@ export type ChatMessage = UIMessage<
   ChatTools
 >;
 
-export type Attachment = {
+export interface Attachment {
   name: string;
   url: string;
   contentType: string;
-};
+}

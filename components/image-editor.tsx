@@ -1,14 +1,14 @@
 import cn from "classnames";
 import { LoaderIcon } from "./icons";
 
-type ImageEditorProps = {
+interface ImageEditorProps {
   title: string;
   content: string;
   isCurrentVersion: boolean;
   currentVersionIndex: number;
   status: string;
   isInline: boolean;
-};
+}
 
 export function ImageEditor({
   title,
@@ -34,7 +34,6 @@ export function ImageEditor({
         </div>
       ) : (
         <picture>
-          {/** biome-ignore lint/nursery/useImageSize: "Generated image without explicit size" */}
           <img
             alt={title}
             className={cn("h-fit w-full max-w-[800px]", {

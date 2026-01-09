@@ -37,7 +37,7 @@ export const artifactDefinitions = [
 ];
 export type ArtifactKind = (typeof artifactDefinitions)[number]["kind"];
 
-export type UIArtifact = {
+export interface UIArtifact {
   title: string;
   documentId: string;
   kind: ArtifactKind;
@@ -50,7 +50,7 @@ export type UIArtifact = {
     width: number;
     height: number;
   };
-};
+}
 
 function PureArtifact({
   addToolApprovalResponse,

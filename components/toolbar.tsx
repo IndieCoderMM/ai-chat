@@ -29,7 +29,7 @@ import { type ArtifactKind, artifactDefinitions } from "./artifact";
 import type { ArtifactToolbarItem } from "./create-artifact";
 import { ArrowUpIcon, StopIcon, SummarizeIcon } from "./icons";
 
-type ToolProps = {
+interface ToolProps {
   description: string;
   icon: ReactNode;
   selectedTool: string | null;
@@ -43,7 +43,7 @@ type ToolProps = {
   }: {
     sendMessage: UseChatHelpers<ChatMessage>["sendMessage"];
   }) => void;
-};
+}
 
 const Tool = ({
   description,

@@ -1,8 +1,9 @@
 "use client";
 
+import type { User } from "better-auth";
 import { ChevronUp } from "lucide-react";
 import Image from "next/image";
-
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   DropdownMenu,
@@ -16,16 +17,13 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
+import { signOut, useSession } from "@/lib/auth-client";
 import { LoaderIcon } from "./icons";
 import { toast } from "./toast";
-import { User } from "better-auth";
-import { signOut, useSession } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
 
 export function SidebarUserNav({ user }: { user: User }) {
   const router = useRouter();
-  const { isPending, refetch } = useSession();
+  const { isPending } = useSession();
   const { setTheme, resolvedTheme } = useTheme();
 
   return (

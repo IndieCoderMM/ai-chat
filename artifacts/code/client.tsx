@@ -62,9 +62,9 @@ function detectRequiredHandlers(code: string): string[] {
   return handlers;
 }
 
-type Metadata = {
+interface Metadata {
   outputs: ConsoleOutput[];
-};
+}
 
 export const codeArtifact = new Artifact<"code", Metadata>({
   kind: "code",
