@@ -28,7 +28,7 @@ async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
 
   if (!session) {
-    redirect("/api/auth/guest");
+    redirect("/auth/sign-in");
   }
 
   if (chat.visibility === "private") {

@@ -1,8 +1,8 @@
-import { type NextRequest, NextResponse } from "next/server";
-import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
+import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "./lib/auth";
 
 export async function proxy(request: NextRequest) {
+  const session = await getSession();
   const { pathname } = request.nextUrl;
 
   /*
@@ -13,24 +13,16 @@ export async function proxy(request: NextRequest) {
     return new Response("pong", { status: 200 });
   }
 
-  if (pathname.startsWith("/api/auth")) {
-    return NextResponse.next();
+  console.log("session", session?.session);
+
+  if (!session?.session.token) {
+    return NextResponse.redirect(new URL("/auth/sign-in", request.url));
   }
 
-  const session = await getSession()
-  const token = session?.session.token;
-
-  if (!token) {
-    const redirectUrl = encodeURIComponent(request.url);
-
-    return NextResponse.redirect(
-      new URL(`/api/auth/guest?redirectUrl=${redirectUrl}`, request.url)
-    );
-  }
-
-  const isGuest = guestRegex.test(session.user?.email ?? "");
-
-  if (token && !isGuest && ["/login", "/register"].includes(pathname)) {
+  if (
+    session.session.token &&
+    ["/auth/sign-in", "/auth/sign-up"].includes(pathname)
+  ) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 
@@ -38,19 +30,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/",
-    "/chat/:id",
-    "/api/:path*",
-    "/login",
-    "/register",
-
-    /*
-     * Match all request paths except for the ones starting with:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico, sitemap.xml, robots.txt (metadata files)
-     */
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
-  ],
+  matcher: ["/", "/chat/:id", "/auth"],
 };

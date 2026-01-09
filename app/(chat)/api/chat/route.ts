@@ -12,7 +12,6 @@ import {
   createResumableStreamContext,
   type ResumableStreamContext,
 } from "resumable-stream";
-import { auth, type UserType } from "@/app/(auth)/auth";
 import { entitlementsByUserType } from "@/lib/ai/entitlements";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { getLanguageModel } from "@/lib/ai/providers";
@@ -38,6 +37,7 @@ import type { ChatMessage } from "@/lib/types";
 import { convertToUIMessages, generateUUID } from "@/lib/utils";
 import { generateTitleFromUserMessage } from "../../actions";
 import { type PostRequestBody, postRequestBodySchema } from "./schema";
+import { getSession } from "@/lib/auth";
 
 export const maxDuration = 60;
 
@@ -77,16 +77,17 @@ export async function POST(request: Request) {
     const { id, message, messages, selectedChatModel, selectedVisibilityType } =
       requestBody;
 
-    const session = await auth();
+    const auth = await getSession();
 
-    if (!session?.user) {
+    if (!auth?.user) {
       return new ChatSDKError("unauthorized:chat").toResponse();
     }
 
-    const userType: UserType = session.user.type;
+    // INFO: Daily message limit
+    const userType = "regular";
 
     const messageCount = await getMessageCountByUserId({
-      id: session.user.id,
+      id: auth.user.id,
       differenceInHours: 24,
     });
 
@@ -102,7 +103,7 @@ export async function POST(request: Request) {
     let titlePromise: Promise<string> | null = null;
 
     if (chat) {
-      if (chat.userId !== session.user.id) {
+      if (chat.userId !== auth.user.id) {
         return new ChatSDKError("forbidden:chat").toResponse();
       }
       // Only fetch messages if chat already exists and not tool approval
@@ -113,7 +114,7 @@ export async function POST(request: Request) {
       // Save chat immediately with placeholder title
       await saveChat({
         id,
-        userId: session.user.id,
+        userId: auth.user.id,
         title: "New chat",
         visibility: selectedVisibilityType,
       });
@@ -196,10 +197,16 @@ export async function POST(request: Request) {
             : undefined,
           tools: {
             getWeather,
-            createDocument: createDocument({ session, dataStream }),
-            updateDocument: updateDocument({ session, dataStream }),
+            createDocument: createDocument({
+              session: auth.session,
+              dataStream,
+            }),
+            updateDocument: updateDocument({
+              session: auth.session,
+              dataStream,
+            }),
             requestSuggestions: requestSuggestions({
-              session,
+              session: auth.session,
               dataStream,
             }),
           },
@@ -311,7 +318,7 @@ export async function DELETE(request: Request) {
     return new ChatSDKError("bad_request:api").toResponse();
   }
 
-  const session = await auth();
+  const session = await getSession();
 
   if (!session?.user) {
     return new ChatSDKError("unauthorized:chat").toResponse();

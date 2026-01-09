@@ -1,17 +1,10 @@
-import type { UserType } from "@/app/(auth)/auth";
-
 type Entitlements = {
   maxMessagesPerDay: number;
 };
 
-export const entitlementsByUserType: Record<UserType, Entitlements> = {
-  /*
-   * For users without an account
-   */
-  guest: {
-    maxMessagesPerDay: 20,
-  },
+type User = "regular";
 
+export const entitlementsByUserType: Record<User, Entitlements> = {
   /*
    * For users with an account
    */
